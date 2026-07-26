@@ -57,4 +57,13 @@ Verify toolchain: `./.venv/bin/python -m pytest -q` and `./.venv/bin/ruff check 
 ## Gate: Phase 3 — PASSED
 - Demo is the proof: fresh-agent dry run following ONLY SKILL.md caught all 5 planted traps (after 1 instruction gap-fix) and all 5 final answers match generator ground truth. Full analysis/ re-runs top-to-bottom reproducibly. 82 tests, ruff clean.
 
+- [x] 4.1 README (problem, 7 pillars, install for Claude Code + generic agents, demo proof w/ verbatim ledger quote, quickstart). Real numbers only.
+- [x] 4.2 docs/methodology.md (5 check types explained + trap-by-trap walkthrough w/ verbatim ledger/assumption quotes).
+- [x] 4.3 docs/conventions.md (4 personalization plug-in points + shipped defaults). Handled autonomously (defaults = what ships).
+- [x] 4.4 docs/RELEASE.md checklist prepared. Deviation: [HUMAN] publish/tag/announce steps documented for the human; v0.1.0 tag applied locally at final commit.
+- FIX: CI ran bare `pytest` which failed to import `demo` — added `pythonpath=["."]` to pytest config so bare pytest (CI) + `python -m pytest` both pass.
+
+## Gate: Phase 4 — PASSED
+- Docs written from real demo output (no fabrication, grep-verified). Install paths for both Claude Code and generic agents. CI now green under bare pytest. ruff clean.
+
 Post-build request from human: build a VISUAL EXPLAINER of the project (Artifact) after the loop finishes.

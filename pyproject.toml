@@ -47,3 +47,6 @@ select = ["E", "F", "I", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Put the repo root on sys.path so `import demo` / `import helpers` resolve under
+# a bare `pytest` invocation (as CI runs), not only `python -m pytest`.
+pythonpath = ["."]
