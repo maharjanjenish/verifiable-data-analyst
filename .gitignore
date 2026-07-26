@@ -20,7 +20,7 @@ htmlcov/
 # Jupyter / notebooks
 .ipynb_checkpoints/
 
-# analysis-auditor generated artifacts
+# verifiable-data-analyst generated artifacts
 analysis/executed/
 viewer/site/
 

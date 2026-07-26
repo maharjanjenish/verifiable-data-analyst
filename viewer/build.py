@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Render an analysis-auditor workspace to static HTML in `viewer/site/`.
+"""Render a verifiable-data-analyst workspace to static HTML in `viewer/site/`.
 
 The files are the product; this viewer just renders them. It reads the audit
 ledger, the assumption register, and the executed notebooks that already exist
@@ -208,14 +208,14 @@ def build(workspace: str = ".", out: str = "viewer/site") -> str:
 
     nbs = _convert_notebooks(ws, out_dir)
     body = (
-        f"<h1>analysis-auditor workspace</h1>"
+        f"<h1>verifiable-data-analyst workspace</h1>"
         f"<p class='sub'>{escape(str(ws.resolve()))} · auto-refreshes every {REFRESH_SECONDS}s</p>"
         f"<h2>Audit ledger</h2>{_render_ledger(ws)}"
         f"<h2>Assumption register</h2>{_render_assumptions(ws)}"
         f"<h2>Analysis notebooks</h2>{_render_notebooks(nbs)}"
     )
     index = out_dir / "index.html"
-    index.write_text(_page("analysis-auditor workspace", body))
+    index.write_text(_page("verifiable-data-analyst workspace", body))
     return str(index)
 
 

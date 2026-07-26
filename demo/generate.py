@@ -1,6 +1,6 @@
 """Synthetic retail sales scenario generator (Task 3.1).
 
-Deterministic, seeded generator for the analysis-auditor demo dataset: a
+Deterministic, seeded generator for the verifiable-data-analyst demo dataset: a
 fake retail sales dataset (orders, refunds, products, two overlapping
 regional lookup tables) with five DOCUMENTED, deliberately planted data
 quality traps (see `demo/TRAPS.md`, generated alongside the data — that

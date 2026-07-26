@@ -45,4 +45,4 @@ def test_missing_workspace_is_graceful(tmp_path: Path) -> None:
     out = tmp_path / "site"
     index_path = Path(build(str(tmp_path / "empty_ws"), str(out)))
     assert index_path.exists()
-    assert "analysis-auditor workspace" in index_path.read_text()
+    assert "verifiable-data-analyst workspace" in index_path.read_text()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Serve an analysis-auditor workspace viewer locally, rebuilding on change.
+"""Serve a verifiable-data-analyst workspace viewer locally, rebuilding on change.
 
 Opens one static site (built by viewer/build.py) over the stdlib http.server
 and watches the workspace's ledger, assumption register, and analysis scripts;

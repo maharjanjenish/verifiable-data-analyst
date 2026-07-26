@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "analysis-auditor"
+name = "verifiable-data-analyst"
 version = "0.1.0"
 description = "A Claude Code skill (and portable instruction set) that forces AI-assisted data analysis to be auditable, verifiable, and reproducible."
 readme = "README.md"

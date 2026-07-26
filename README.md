@@ -1,4 +1,4 @@
-# analysis-auditor
+# verifiable-data-analyst
 
 A Claude Code skill (portable to any instruction-following agent) that forces AI-assisted data analysis to be auditable, verifiable, and reproducible.
 
@@ -9,7 +9,7 @@ When an agent writes SQL or pandas for you, two things go wrong by default:
 - **The verification burden falls entirely on you.** The agent hands you a number. You often don't know the dataset well enough yourself to sanity-check it, the agent explains its process at a level too abstract to actually verify, and there's no cheap way to tell "computed correctly" from "computed confidently."
 - **Numbers get orphaned.** The code that produced a figure is frequently never saved — it lived in a scratch cell or a chat turn. Next session, nobody (agent or human) can reproduce it. The number is now just an assertion.
 
-`analysis-auditor` changes an agent's default behavior for the whole analysis session so neither of these happens.
+`verifiable-data-analyst` changes an agent's default behavior for the whole analysis session so neither of these happens.
 
 ## What the skill enforces
 
@@ -28,9 +28,9 @@ See `skill/SKILL.md` for the full, operational instructions — this README is t
 **Claude Code:** copy the `skill/` folder into your user skill directory or a project's local skills:
 
 ```bash
-cp -r skill ~/.claude/skills/analysis-auditor
+cp -r skill ~/.claude/skills/verifiable-data-analyst
 # or, project-scoped:
-cp -r skill .claude/skills/analysis-auditor
+cp -r skill .claude/skills/verifiable-data-analyst
 ```
 
 Claude Code will pick it up automatically and trigger it on data-analysis tasks (see the `description` in `skill/SKILL.md`'s frontmatter).

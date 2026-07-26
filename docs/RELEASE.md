@@ -1,4 +1,4 @@
-# Release checklist — analysis-auditor
+# Release checklist — verifiable-data-analyst
 
 Task 4.4 is a `[HUMAN]` task: publishing a repo, pushing tags, and announcing
 require your accounts and judgment. The loop has prepared everything below to
@@ -22,7 +22,7 @@ Your steps:
 
 1. **[you]** Create the GitHub repo and add the remote:
    ```
-   git remote add origin git@github.com:<you>/analysis-auditor.git
+   git remote add origin git@github.com:<you>/verifiable-data-analyst.git
    git push -u origin main
    ```
 2. **[you]** Confirm CI goes green on GitHub (the Actions tab).
@@ -33,11 +33,11 @@ Your steps:
    ```
    Then draft a GitHub Release from the tag; suggested notes below.
 5. **[you]** Announce. Suggested one-liner:
-   > analysis-auditor — a Claude Code skill that forces AI-assisted data analysis to be auditable: every reported number traces to a saved, re-runnable script with provenance, key figures are triangulated two independent ways, and an audit ledger accumulates. Ships with a synthetic demo whose 5 planted data-quality traps the skill catches end to end.
+   > verifiable-data-analyst — a Claude Code skill that forces AI-assisted data analysis to be auditable: every reported number traces to a saved, re-runnable script with provenance, key figures are triangulated two independent ways, and an audit ledger accumulates. Ships with a synthetic demo whose 5 planted data-quality traps the skill catches end to end.
 
 ### Suggested v0.1.0 release notes
 
-> **analysis-auditor v0.1.0** — the verifiable data-analysis skill.
+> **verifiable-data-analyst v0.1.0** — the verifiable data-analysis skill.
 >
 > Changes an analysis agent's default behavior so results are auditable and
 > reproducible: saved script per number, provenance headers, triangulation of

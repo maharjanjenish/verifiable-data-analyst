@@ -1,4 +1,4 @@
-"""Source profiling for the analysis-auditor skill's data intake protocol.
+"""Source profiling for the verifiable-data-analyst skill's data intake protocol.
 
 Profiles either a file path (CSV/parquet, read via duckdb) or an in-memory
 pandas DataFrame: row count, columns + dtypes, a grain hypothesis with

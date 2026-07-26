@@ -1,4 +1,4 @@
-"""Verification playbook primitives for the analysis-auditor skill.
+"""Verification playbook primitives for the verifiable-data-analyst skill.
 
 Small, generic check functions used by analysis scripts to triangulate and
 reconcile reported figures (see skill/SKILL.md, "Verification playbook").

@@ -1,6 +1,6 @@
 # Progress
 
-Skill name (0.1): **analysis-auditor** (confirmed by human 2026-07-26).
+Skill name (0.1): **verifiable-data-analyst** (originally `analysis-auditor`; renamed by human post-build — "auditable data analyst" framing, matching the repo's "verifiable" language).
 Loop mode: Opus drives + Sonnet implements; stop at every phase gate.
 
 ## Scratch (current task plan)
