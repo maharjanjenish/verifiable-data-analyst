@@ -22,7 +22,7 @@ Your steps:
 
 1. **[you]** Create the GitHub repo and add the remote:
    ```
-   git remote add origin git@github.com:<you>/verifiable-data-analyst.git
+   git remote add origin git@github.com:maharjanjenish/verifiable-data-analyst.git
    git push -u origin main
    ```
 2. **[you]** Confirm CI goes green on GitHub (the Actions tab).
