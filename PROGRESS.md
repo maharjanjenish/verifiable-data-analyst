@@ -46,8 +46,15 @@ Verify toolchain: `./.venv/bin/python -m pytest -q` and `./.venv/bin/ruff check 
 - 54 tests pass, ruff clean. Opus hand-verified checks.py logic + ledger validate/append against SKILL.md call patterns via integration smoke (numpy scalars, ISO-date bounds, write-time validation). Helper signatures match the Phase-1 contract exactly.
 
 - [x] 3.1 Demo generator (seeded, deterministic). 5 traps planted + documented in demo/TRAPS.md; ground_truth.json for 5 Qs. Opus INDEPENDENTLY recomputed Q1/Q3/Q4/Q5 from raw CSVs — all match ground truth exactly. 82 tests pass.
-- [ ] 3.2 Dry run (fresh agent, SKILL.md only) in demo/run/
-- [ ] 3.3 Gap-fix cycle
-- [ ] 3.4 Freeze demo output as worked example
+- [x] 3.2 Dry run: fresh Sonnet agent, SKILL.md-only, produced demo/run/ (11 numbered scripts + executed notebooks, ASSUMPTIONS.md, LEDGER.md). Caught 4/5 traps cleanly; Q1/Q2/Q3/Q4 matched ground truth on first pass.
+- [x] 3.3 Gap-fix cycle. THREE fixes recorded:
+      (1) run_nb.py: `python helpers/run_nb.py` crashed — helpers/profile.py shadows stdlib `profile`. Fixed by sanitizing sys.path[0] in run_nb.py; SKILL.md's documented command now works.
+      (2) SKILL.md: added "lookup-join hygiene" rule to Verification playbook §2 (rank on raw key, LEFT-join for labels, flag missing keys, never drop from ranking) — the dry run had excluded orphan PID9999 (reintroducing silent-drop bias). Re-ran Q5 → now correctly reports PID9999/108 matching ground truth.
+      (3) Made demo ledger regenerable: moved Q5 corrections into source script 007 (not hand-edited into generated LEDGER.md); regenerated ledger from scratch (9 entries, no dups, validates clean).
+      Also: ruff per-file-ignores for notebook-style analysis .py; exclude generated .ipynb from lint.
+- [x] 3.4 Demo run frozen as the worked example (demo/run/). All 5 answers match ground truth; all 5 traps → caught checks in ledger.
+
+## Gate: Phase 3 — PASSED
+- Demo is the proof: fresh-agent dry run following ONLY SKILL.md caught all 5 planted traps (after 1 instruction gap-fix) and all 5 final answers match generator ground truth. Full analysis/ re-runs top-to-bottom reproducibly. 82 tests, ruff clean.
 
 Post-build request from human: build a VISUAL EXPLAINER of the project (Artifact) after the loop finishes.

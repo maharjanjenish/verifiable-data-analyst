@@ -142,6 +142,18 @@ accounted(rows_in=len(orders), kept=len(q1),
           excluded={"out_of_date_range": len(orders) - len(q1)})
 ```
 
+**Lookup-join hygiene (a reconciliation sub-rule).** When a question ranks or sums by a key that you later enrich via a lookup table (`product_id`→name, `region_id`→region), aggregate on the RAW key FIRST, then LEFT-join the lookup only to attach labels. Never inner-join the lookup before aggregating — that silently drops rows whose key is missing from the lookup and can hide your true top item. A key with no lookup match is still a real answer: report it with a `[missing from <table>]` flag, never drop it from the ranking (dropping it re-introduces exactly the silent-drop bias). Confirm with `accounted()` that the pre-join and post-join row counts match.
+
+```python
+# %%
+# RIGHT: rank on the raw key, then left-join for a label.
+top = q1.groupby("product_id").size().sort_values(ascending=False)
+labelled = top.rename("orders").reset_index().merge(products, on="product_id", how="left")
+labelled["product_name"] = labelled.product_name.fillna("[missing from products.csv]")
+accounted(rows_in=len(q1), kept=int(top.sum()), excluded={})  # nothing dropped
+labelled.head()   # top row is the true top product_id even if its name is missing
+```
+
 **3. Invariants / sanity bounds** — cheap, always-on checks: amounts non-negative, dates within known coverage, per-entity counts plausible, rates in [0,1].
 
 ```python

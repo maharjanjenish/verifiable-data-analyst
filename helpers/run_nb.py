@@ -18,13 +18,23 @@ cell error; see skill/SKILL.md, section "Session contract", rule 7.
 from __future__ import annotations
 
 import glob
+import os
 import sys
 import time
 from pathlib import Path
 
-import jupytext
-from nbclient import NotebookClient
-from nbclient.exceptions import CellExecutionError
+# When invoked as `python helpers/run_nb.py ...`, Python puts the `helpers/`
+# directory on sys.path[0]. That shadows any stdlib module sharing a name with
+# a file in helpers/ — notably `profile` (helpers/profile.py), which cProfile
+# imports and which crashes the notebook kernel. Replace that entry with the
+# current working directory (the repo root, per the session contract) so both
+# `python helpers/run_nb.py` and `python -m helpers.run_nb` behave identically.
+if sys.path and os.path.basename(os.path.abspath(sys.path[0])) == "helpers":
+    sys.path[0] = os.getcwd()
+
+import jupytext  # noqa: E402
+from nbclient import NotebookClient  # noqa: E402
+from nbclient.exceptions import CellExecutionError  # noqa: E402
 
 
 def resolve_paths(args: list[str]) -> list[Path]:

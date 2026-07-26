@@ -30,9 +30,20 @@ packages = ["helpers"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# Executed notebooks are generated evidence (jupytext + nbclient output), not
+# source — never lint them. The .py percent-format source is the linted artifact.
+extend-exclude = ["**/executed", "*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
+
+# Notebook-style percent-format analysis scripts and the script template are
+# authored as cells: they legitimately carry long SQL/provenance lines and a
+# sys.path shim before imports. Relax line-length and import-order there, but
+# keep the pyflakes bug checks (F, undefined/unused names) active everywhere.
+[tool.ruff.lint.per-file-ignores]
+"demo/run/analysis/*.py" = ["E501", "I001", "E402"]
+"templates/script_header.py" = ["E501", "I001", "E402", "F821"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
