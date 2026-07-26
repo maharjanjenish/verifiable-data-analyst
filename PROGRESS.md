@@ -35,3 +35,12 @@ Verify toolchain: `./.venv/bin/python -m pytest -q` and `./.venv/bin/ruff check 
 
 ## Gate: Phase 1 — PASSED
 - skill/SKILL.md complete, self-contained, 277 lines (< 400). All 7 sections operational with worked micro-examples. Helper API contract extracted for Phase 2.
+
+- [x] 2.1 helpers/profile.py (CSV/parquet via duckdb + DataFrame; emits docs_profile_*.md). Tested.
+- [x] 2.2 helpers/checks.py (triangulate/reconcile_total/bounds/accounted -> CheckResult). Deviation: bounds is NaN-blind (acceptable; nulls are profiling's job). Tested w/ hand-computed fixtures.
+- [x] 2.3 helpers/ledger.py (append/read/validate/parse; append() enforces validation at write time). Tested.
+- [x] 2.4 templates/ (LEDGER.md, ASSUMPTIONS.md, script_header.py — valid percent-format).
+- [x] 2.5 helpers/run_nb.py (jupytext+nbclient -> analysis/executed/*.ipynb; fails loudly; per-nb status). Tested.
+
+## Gate: Phase 2 — PASSED
+- 54 tests pass, ruff clean. Opus hand-verified checks.py logic + ledger validate/append against SKILL.md call patterns via integration smoke (numpy scalars, ISO-date bounds, write-time validation). Helper signatures match the Phase-1 contract exactly.
