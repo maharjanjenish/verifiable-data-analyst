@@ -66,4 +66,16 @@ Verify toolchain: `./.venv/bin/python -m pytest -q` and `./.venv/bin/ruff check 
 ## Gate: Phase 4 — PASSED
 - Docs written from real demo output (no fabrication, grep-verified). Install paths for both Claude Code and generic agents. CI now green under bare pytest. ruff clean.
 
+- [x] 5.1 viewer/build.py (index: ledger + assumptions + notebooks; per-notebook nbconvert HTML; FAIL/PASS + DQ flagged; meta-refresh). Deviation: built by Opus directly (Phase-5 subagent hit session limit before writing anything).
+- [x] 5.2 viewer/serve.py (stdlib http.server + mtime watch loop + rebuild). Smoke-tested: serves demo/run index live.
+- [x] 5.3 SKILL.md "Live workspace viewer" section (start viewer; incremental re-exec already covered by session-contract rule 7). SKILL.md now 299 lines (<400).
+- [x] 5.4 docs/viewer.md walkthrough referencing REAL generated pages (9 ledger figures, 4 DQ cards mapping to traps 1/2/4/5, trap 3 via assumption A005, 7 proposed assumptions, 11 ok notebooks).
+- 3 new viewer tests (tests/test_viewer.py). Total 85 tests pass; ruff clean.
+
+## Gate: Phase 5 — PASSED
+- Watching a demo build renders every step + intermediate result in the browser; all planted-trap detections visible as ledger cards / assumption. Static HTML + auto-refresh, stdlib only, no framework.
+
+## PROJECT COMPLETE — all phases 0–5 passed.
+- v0.1.0 (core skill, Phases 0–4) + v0.2.0 (viewer, Phase 5) tagged locally. Human-only release steps in docs/RELEASE.md.
+
 Post-build request from human: build a VISUAL EXPLAINER of the project (Artifact) after the loop finishes.

@@ -48,10 +48,10 @@ Your steps:
 
 ## v0.2.0 — live workspace viewer (Phase 5)
 
-- [ ] `viewer/build.py` renders the workspace (ledger, assumptions, executed notebooks) to static HTML
-- [ ] `viewer/serve.py` serves it locally with auto-refresh
-- [ ] SKILL.md documents starting the viewer for live visibility
-- [ ] Live dry-run walkthrough in `docs/viewer.md`
+- [x] `viewer/build.py` renders the workspace (ledger, assumptions, executed notebooks) to static HTML
+- [x] `viewer/serve.py` serves it locally with auto-refresh
+- [x] SKILL.md documents starting the viewer for live visibility
+- [x] Live dry-run walkthrough in `docs/viewer.md`
 
 Your steps: repeat steps 4–5 above with tag `v0.2.0` once you're ready to
 publish the viewer layer.

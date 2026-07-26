@@ -287,3 +287,13 @@ print(refunds.duplicated(subset=["order_id"]).sum())      # 278 duplicate refund
 ```
 
 Report the resolved discrepancy to the human in the same summary as the final figure — "revenue triangulation initially disagreed by $65,236.45 due to a join fan-out bug, fixed in script 016" is exactly the kind of sentence this protocol exists to produce.
+
+## Live workspace viewer (optional)
+
+When the human wants to watch the analysis unfold rather than review it only at the end, start the viewer at session start:
+
+```
+python viewer/serve.py .            # or `python viewer/serve.py demo/run` for the demo workspace
+```
+
+It serves a static, auto-refreshing page (open the printed `http://127.0.0.1:8000`) showing the ledger, the assumption register with statuses, and every executed notebook — failed cells and failed checks flagged. Because you already re-execute each script to `.ipynb` immediately after editing it (Session contract, rule 7), the browser view stays current cell by cell with no extra step: the viewer's watch loop rebuilds when `analysis/`, `LEDGER.md`, or `ASSUMPTIONS.md` change. Do not batch notebook execution to session end when the viewer is running — the whole point is that the human sees each profile, each failing check, and each resolution as it happens.
