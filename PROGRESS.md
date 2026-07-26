@@ -5,9 +5,16 @@ Loop mode: Opus drives + Sonnet implements; stop at every phase gate.
 
 ## Scratch (current task plan)
 
-(empty between tasks — Phase 0 complete, awaiting human sign-off before Phase 1)
+Mode: FULL AUTONOMOUS (human requested build-everything, no gate stops). [HUMAN] tasks 4.3/4.4 handled with sensible defaults + release checklist instead of stopping.
 
-Verify toolchain: use `./.venv/bin/python -m pytest -q` and `./.venv/bin/ruff check .` (persistent gitignored venv installed with dev extras).
+Verify toolchain: `./.venv/bin/python -m pytest -q` and `./.venv/bin/ruff check .` (persistent gitignored venv).
+
+### Helper API contract (SKILL.md depends on these — Phase 2 MUST match exact signatures):
+- `helpers/checks.py`: `triangulate(a, b, rtol=1e-6)`, `reconcile_total(parts, total, rtol=1e-9)`, `bounds(series, lo, hi)`, `accounted(rows_in, kept, excluded: dict)` — each returns `CheckResult(name, passed, values, message)`; can append to ledger.
+- `helpers/profile.py`: profiles CSV/parquet (via duckdb) and DataFrames; emits `docs_profile_<source>.md`.
+- `helpers/ledger.py`: append/read/validate LEDGER.md; validation rejects entries missing script path or checks.
+- `helpers/run_nb.py <file|glob>`: jupytext+nbclient execute .py -> analysis/executed/*.ipynb; fail loudly on cell error; one-line status per nb.
+- Ledger entry format + ASSUMPTIONS.md table format: see skill/SKILL.md (templates in 2.4 must match).
 
 ## Log
 - [x] 0.1 Skill name confirmed: analysis-auditor. Deviation: none.
@@ -15,5 +22,16 @@ Verify toolchain: use `./.venv/bin/python -m pytest -q` and `./.venv/bin/ruff ch
 - [x] 0.3 skill/SKILL.md frontmatter + 7 empty Phase-1 section headers with placeholders. Deviation: none.
 - [x] 0.4 pytest+ruff config, smoke test, CI (py 3.10/3.12). Deviation: created persistent .venv (gitignored) for stable loop verification since system python lacked pytest/ruff.
 
+- [x] 1.1 Session contract. Deviation: none.
+- [x] 1.2 Data intake protocol. Deviation: none.
+- [x] 1.3 Assumption register. Deviation: tightened surfacing trigger to "before next code cell" (Opus review).
+- [x] 1.4 Verification playbook (core). Deviation: none.
+- [x] 1.5 Audit ledger. Deviation: none.
+- [x] 1.6 Session end / resume protocol. Deviation: none.
+- [x] 1.7 Disagreement handling. Deviation: Opus rewrote reconciliation + disagreement worked examples that were internally inconsistent (grand-total mismatch; join-direction contradiction) into consistent refund-fan-out story.
+
 ## Gate: Phase 0 — PASSED
 - `pip install -e ".[dev]"` succeeds; `pytest -q` → 1 passed; `ruff check .` → clean. Skill folder loads.
+
+## Gate: Phase 1 — PASSED
+- skill/SKILL.md complete, self-contained, 277 lines (< 400). All 7 sections operational with worked micro-examples. Helper API contract extracted for Phase 2.
