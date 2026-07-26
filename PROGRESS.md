@@ -44,3 +44,10 @@ Verify toolchain: `./.venv/bin/python -m pytest -q` and `./.venv/bin/ruff check 
 
 ## Gate: Phase 2 — PASSED
 - 54 tests pass, ruff clean. Opus hand-verified checks.py logic + ledger validate/append against SKILL.md call patterns via integration smoke (numpy scalars, ISO-date bounds, write-time validation). Helper signatures match the Phase-1 contract exactly.
+
+- [x] 3.1 Demo generator (seeded, deterministic). 5 traps planted + documented in demo/TRAPS.md; ground_truth.json for 5 Qs. Opus INDEPENDENTLY recomputed Q1/Q3/Q4/Q5 from raw CSVs — all match ground truth exactly. 82 tests pass.
+- [ ] 3.2 Dry run (fresh agent, SKILL.md only) in demo/run/
+- [ ] 3.3 Gap-fix cycle
+- [ ] 3.4 Freeze demo output as worked example
+
+Post-build request from human: build a VISUAL EXPLAINER of the project (Artifact) after the loop finishes.

@@ -1,0 +1,74 @@
+{
+  "Q1": {
+    "question": "What was total NET revenue (gross minus refunds) in Q1 2026 (Jan 1 - Mar 31, 2026, UTC)?",
+    "answer": 84429.0,
+    "naive_wrong_answer": 96780.24,
+    "naive_method": "sum(amount) over orders whose order_ts[:10] string falls in ['2026-01-01','2026-04-01'), no de-duplication, refunds ignored (reports gross, not net).",
+    "traps": [
+      1,
+      3,
+      4
+    ]
+  },
+  "Q2": {
+    "question": "Which region had the highest gross revenue in Q1 2026, using current region names?",
+    "answer": {
+      "region": "Middle East & Africa",
+      "gross_revenue": 23258.05
+    },
+    "naive_wrong_answer": {
+      "region": "Asia Pacific",
+      "gross_revenue": 31274.55
+    },
+    "naive_method": "orders (naive Q1 filter) INNER JOINed to regions_v1.csv (stale: merges R03+R04 under one label, and is missing R06 entirely).",
+    "traps": [
+      2,
+      5
+    ]
+  },
+  "Q3": {
+    "question": "How many DISTINCT customers placed at least one order in Q1 2026?",
+    "answer": 449,
+    "naive_wrong_answer": 577,
+    "naive_method": "orders (raw, not de-duplicated, naive Q1 date-string filter) -> `.customer_id.count()` (a row/order count mistaken for a distinct-customer count; inflated further by exact-duplicate order rows).",
+    "traps": [
+      1
+    ]
+  },
+  "Q4": {
+    "question": "What was the overall refund rate (total refund_amount / total gross order amount) in Q1 2026?",
+    "answer": 0.115886,
+    "naive_wrong_answer": 0.134381,
+    "naive_method": "numerator: refund_amount summed over a naive INNER JOIN of non-deduped orders to non-deduped refunds (duplicate refund rows double-count); denominator: NET revenue instead of GROSS (an ambiguous, non-standard choice of denominator).",
+    "traps": [
+      1,
+      3
+    ]
+  },
+  "Q5": {
+    "question": "What was the top product by number of orders in Q1 2026?",
+    "answer": {
+      "product_id": "PID9999",
+      "product_name": "UNKNOWN (missing from products.csv)",
+      "order_count": 108
+    },
+    "naive_wrong_answer": {
+      "product_id": "PID0059",
+      "product_name": "Everyday Yoga Mat",
+      "order_count": 9
+    },
+    "naive_method": "orders (naive Q1 filter) INNER JOINed to products.csv BEFORE grouping -- silently drops every order for the true top product (deprecated, absent from products.csv), promoting the runner-up.",
+    "traps": [
+      5
+    ]
+  },
+  "_supporting": {
+    "gross_q1_deduped": 95495.56,
+    "n_orphan_region_q1": 7,
+    "n_missing_product_q1": 118,
+    "n_orders_raw": 6180,
+    "n_orders_deduped": 6000,
+    "n_refunds_raw": 872,
+    "n_refunds_deduped": 830
+  }
+}

@@ -1,0 +1,151 @@
+product_id,product_name,category
+PID0001,Premium Bluetooth Speaker,Office Supplies
+PID0002,Portable Yoga Mat,Pet Supplies
+PID0003,Premium Cutting Board,Apparel
+PID0004,Premium Sneakers,Books
+PID0005,Everyday Bluetooth Speaker,Grocery
+PID0006,Pro Sneakers,Home & Kitchen
+PID0007,Ultra Yoga Mat,Toys & Games
+PID0008,Essential Notebook,Books
+PID0009,Pro Board Game,Sports & Outdoors
+PID0010,Pro Coffee Mug,Sports & Outdoors
+PID0011,Portable Headphones,Electronics
+PID0012,Rustic Phone Case,Electronics
+PID0013,Ultra Throw Blanket,Apparel
+PID0014,Modern Notebook,Grocery
+PID0015,Everyday Desk Lamp,Electronics
+PID0016,Vintage Yoga Mat,Pet Supplies
+PID0017,Everyday Bluetooth Speaker,Grocery
+PID0018,Compact Desk Lamp,Sports & Outdoors
+PID0019,Portable Blender,Toys & Games
+PID0020,Premium Bluetooth Speaker,Office Supplies
+PID0021,Vintage Bluetooth Speaker,Beauty
+PID0022,Vintage Yoga Mat,Beauty
+PID0023,Ultra Desk Lamp,Electronics
+PID0024,Portable Bluetooth Speaker,Home & Kitchen
+PID0025,Portable Backpack,Office Supplies
+PID0026,Portable Water Bottle,Apparel
+PID0027,Rustic Cutting Board,Books
+PID0028,Portable Notebook,Pet Supplies
+PID0029,Modern Cutting Board,Electronics
+PID0030,Deluxe Bluetooth Speaker,Pet Supplies
+PID0031,Portable Throw Blanket,Pet Supplies
+PID0032,Essential Phone Case,Apparel
+PID0033,Compact Cutting Board,Office Supplies
+PID0034,Premium Throw Blanket,Home & Kitchen
+PID0035,Pro Blender,Grocery
+PID0036,Pro Bluetooth Speaker,Office Supplies
+PID0037,Portable Cutting Board,Apparel
+PID0038,Pro Coffee Mug,Sports & Outdoors
+PID0039,Rustic Coffee Mug,Electronics
+PID0040,Premium Headphones,Home & Kitchen
+PID0041,Portable Cutting Board,Office Supplies
+PID0042,Portable Throw Blanket,Toys & Games
+PID0043,Classic Bluetooth Speaker,Toys & Games
+PID0044,Modern Coffee Mug,Toys & Games
+PID0045,Premium Coffee Mug,Grocery
+PID0046,Deluxe Board Game,Electronics
+PID0047,Essential Yoga Mat,Books
+PID0048,Compact Water Bottle,Sports & Outdoors
+PID0049,Vintage Throw Blanket,Electronics
+PID0050,Compact Throw Blanket,Electronics
+PID0051,Ultra Water Bottle,Books
+PID0052,Deluxe Yoga Mat,Office Supplies
+PID0053,Premium Coffee Mug,Toys & Games
+PID0054,Pro Garden Trowel,Office Supplies
+PID0055,Essential Yoga Mat,Sports & Outdoors
+PID0056,Pro Water Bottle,Home & Kitchen
+PID0057,Essential Blender,Home & Kitchen
+PID0058,Premium Bluetooth Speaker,Grocery
+PID0059,Everyday Yoga Mat,Grocery
+PID0060,Premium Phone Case,Toys & Games
+PID0061,Vintage Notebook,Sports & Outdoors
+PID0062,Everyday Sneakers,Sports & Outdoors
+PID0063,Premium Desk Lamp,Apparel
+PID0064,Deluxe Cutting Board,Office Supplies
+PID0065,Modern Desk Lamp,Books
+PID0066,Premium Desk Lamp,Home & Kitchen
+PID0067,Essential Garden Trowel,Beauty
+PID0068,Ultra Sneakers,Office Supplies
+PID0069,Portable Headphones,Grocery
+PID0070,Vintage Headphones,Grocery
+PID0071,Deluxe Cutting Board,Grocery
+PID0072,Portable Bluetooth Speaker,Apparel
+PID0073,Classic Backpack,Sports & Outdoors
+PID0074,Ultra Backpack,Sports & Outdoors
+PID0075,Everyday Headphones,Grocery
+PID0076,Deluxe Throw Blanket,Toys & Games
+PID0077,Rustic Notebook,Sports & Outdoors
+PID0078,Ultra Blender,Grocery
+PID0079,Portable Cutting Board,Office Supplies
+PID0080,Portable Water Bottle,Office Supplies
+PID0081,Premium Coffee Mug,Electronics
+PID0082,Modern Board Game,Electronics
+PID0083,Pro Yoga Mat,Grocery
+PID0084,Classic Notebook,Sports & Outdoors
+PID0085,Compact Water Bottle,Office Supplies
+PID0086,Premium Cutting Board,Home & Kitchen
+PID0087,Compact Coffee Mug,Grocery
+PID0088,Compact Water Bottle,Books
+PID0089,Vintage Coffee Mug,Sports & Outdoors
+PID0090,Essential Board Game,Toys & Games
+PID0091,Deluxe Blender,Home & Kitchen
+PID0092,Vintage Yoga Mat,Sports & Outdoors
+PID0093,Portable Bluetooth Speaker,Electronics
+PID0094,Classic Water Bottle,Sports & Outdoors
+PID0095,Everyday Sneakers,Sports & Outdoors
+PID0096,Vintage Notebook,Toys & Games
+PID0097,Rustic Sneakers,Pet Supplies
+PID0098,Deluxe Garden Trowel,Beauty
+PID0099,Rustic Sneakers,Pet Supplies
+PID0100,Portable Water Bottle,Electronics
+PID0101,Essential Throw Blanket,Electronics
+PID0102,Ultra Coffee Mug,Home & Kitchen
+PID0103,Deluxe Coffee Mug,Beauty
+PID0104,Premium Board Game,Office Supplies
+PID0105,Premium Water Bottle,Apparel
+PID0106,Modern Cutting Board,Grocery
+PID0107,Vintage Bluetooth Speaker,Beauty
+PID0108,Premium Board Game,Books
+PID0109,Vintage Headphones,Apparel
+PID0110,Classic Notebook,Toys & Games
+PID0111,Rustic Desk Lamp,Beauty
+PID0112,Pro Yoga Mat,Pet Supplies
+PID0113,Vintage Water Bottle,Apparel
+PID0114,Vintage Board Game,Apparel
+PID0115,Modern Sneakers,Books
+PID0116,Deluxe Garden Trowel,Books
+PID0117,Compact Notebook,Toys & Games
+PID0118,Classic Water Bottle,Sports & Outdoors
+PID0119,Vintage Garden Trowel,Home & Kitchen
+PID0120,Ultra Backpack,Grocery
+PID0121,Ultra Phone Case,Apparel
+PID0122,Ultra Backpack,Toys & Games
+PID0123,Portable Water Bottle,Electronics
+PID0124,Pro Desk Lamp,Office Supplies
+PID0125,Essential Desk Lamp,Pet Supplies
+PID0126,Premium Bluetooth Speaker,Grocery
+PID0127,Essential Headphones,Electronics
+PID0128,Vintage Garden Trowel,Apparel
+PID0129,Classic Backpack,Electronics
+PID0130,Pro Phone Case,Home & Kitchen
+PID0131,Everyday Notebook,Beauty
+PID0132,Modern Cutting Board,Pet Supplies
+PID0133,Classic Notebook,Apparel
+PID0134,Deluxe Garden Trowel,Grocery
+PID0135,Deluxe Garden Trowel,Sports & Outdoors
+PID0136,Rustic Yoga Mat,Home & Kitchen
+PID0137,Vintage Blender,Home & Kitchen
+PID0138,Compact Water Bottle,Home & Kitchen
+PID0139,Classic Cutting Board,Books
+PID0140,Premium Water Bottle,Toys & Games
+PID0141,Vintage Cutting Board,Grocery
+PID0142,Rustic Yoga Mat,Home & Kitchen
+PID0143,Ultra Throw Blanket,Electronics
+PID0144,Everyday Backpack,Grocery
+PID0145,Pro Backpack,Sports & Outdoors
+PID0146,Premium Coffee Mug,Books
+PID0147,Classic Desk Lamp,Books
+PID0148,Deluxe Backpack,Sports & Outdoors
+PID0149,Rustic Board Game,Beauty
+PID0150,Vintage Sneakers,Apparel
